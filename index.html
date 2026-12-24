@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maak Burger | Bite into greatness</title>
+  <meta name="description" content="Maak Burger landing page with an interactive animated banner made in Adobe Animate.">
+
+  <!-- Fonts: Alfa Slab One (headings) and Nunito Sans (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#banner">Skip to the animated banner</a>
+
+  <!-- 1. LOGO / BRAND NAME + 2. NAVIGATION MENU -->
+  <header class="site-header" id="home">
+    <a class="logo" href="#home">Maak Burger</a>
+    <nav aria-label="Main menu">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#banner">Banner</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 3. MAIN HEADING / PROMOTIONAL MESSAGE -->
+    <section class="hero">
+      <h1>Bite into greatness.</h1>
+      <p class="hero-lead">A homemade beefy burger with bacon, melted cheese, sauted mushroom n onion, and our special sauce.</p>
+    </section>
+    <div class="wave" aria-hidden="true"></div>
+
+    <!-- 5. EMBEDDED ANIMATED BANNER (iframe) -->
+    <section class="animated-banner" id="banner">
+      <h2 class="visually-hidden">Interactive animated banner</h2>
+      <div class="banner-frame">
+        <iframe
+          src="animation/banner.html"
+          width="800"
+          height="300"
+          title="Interactive Adobe Animate Content"
+          style="border: none; overflow: hidden; display: block;"
+          scrolling="no">
+        </iframe>
+      </div>
+      <p class="banner-hint">Click the "Order Now" button in the banner to see the page..</p>
+    </section>
+
+    <!-- 4. SHORT DESCRIPTION OF THE PRODUCT -->
+    <section class="about" id="about">
+      <div class="about-text">
+        <h2>A beefy burger, stacked right</h2>
+        <p>
+          Maak Burger is a brand I created myself for our family store. It has been running
+          and serving customer since last year, and unfortunately it is temporarily close
+          right now. Every burger here is made with love.
+          .
+        </p>
+        <p>
+          The animated banner above shows the b1t1 promo. Press the
+          button in the banner to reveal the page.
+        </p>
+      </div>
+      <ul class="stack-list" aria-label="What is in the burger">
+        <li>Toasted bun</li>
+        <li>House made sauce</li>
+        <li>Melted cheese</li>
+        <li>Homemade beef patty</li>
+        <li>Bacon</li>
+        <li>Sauted mushroom and onion</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-brand">Maak Burger</div>
+    <p>Email: alexandreabernardo1124@gmail.com</p>
+    <p>Phone: 0900-000-0000</p>
+    <p class="footer-small">&copy; 2026 Maak Burger. 2D Animation Final Project, Polytechnic University of the Philippines.</p>
+  </footer>
+
+</body>
+</html>

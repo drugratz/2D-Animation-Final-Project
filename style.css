@@ -1,0 +1,283 @@
+/* ==========================================================
+   Maak Burger landing page
+   Palette is taken from the banner background:
+   deep maroon + mustard yellow, with a sauce-drip wave edge.
+   ========================================================== */
+
+:root {
+  --maroon: #5a1214;
+  --mustard: #ffbc27;
+  --ketchup: #c8281e;
+  --ink: #2b0a0b;
+  --paper: #fff6d9;
+
+  --font-display: "Alfa Slab One", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+
+  --page-width: 960px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--mustard);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 62ch;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--mustard);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--mustard);
+  color: var(--ink);
+  font-weight: 700;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- Header: logo + navigation ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: var(--maroon);
+  color: #ffffff;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--mustard);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-list a:hover {
+  border-bottom-color: var(--mustard);
+}
+
+/* ---------- Hero: heading + promo message ---------- */
+
+.hero {
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem) 2rem;
+  background: var(--maroon);
+  color: #ffffff;
+  text-align: left;
+}
+
+.hero > * {
+  max-width: var(--page-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: var(--mustard);
+}
+
+.hero-lead {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Sauce-drip edge, same shape as the banner background */
+.wave {
+  height: 60px;
+  background-color: var(--maroon);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60'%3E%3Cpath fill='%23ffbc27' d='M0 30C60 0 140 0 200 30C260 60 340 60 400 30V60H0Z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: 400px 60px;
+}
+
+/* ---------- Animated banner (iframe) ---------- */
+
+.animated-banner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 0;
+}
+
+.banner-frame {
+  border: 6px solid var(--maroon);
+  border-radius: 6px;
+  background: var(--maroon);
+  box-shadow: 8px 8px 0 var(--maroon);
+  overflow: hidden;
+}
+
+/* Banner stage is 800 x 300, so the box keeps an 8:3 shape.
+   Publish the animation with "Make responsive" so it scales with the box. */
+.animated-banner iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 3;
+  border: none;
+}
+
+.banner-hint {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 3rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.about h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--maroon);
+}
+
+.stack-list {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+  background: var(--paper);
+  border: 3px solid var(--maroon);
+  border-radius: 6px;
+}
+
+.stack-list li {
+  padding: 0.6rem 0;
+  font-weight: 700;
+  border-bottom: 2px dashed var(--maroon);
+}
+
+.stack-list li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+  background: var(--maroon);
+  color: #ffffff;
+}
+
+.site-footer > * {
+  max-width: var(--page-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-footer p {
+  margin-bottom: 0.25rem;
+}
+
+.footer-brand {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--mustard);
+}
+
+.footer-small {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 700px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-frame {
+    box-shadow: 4px 4px 0 var(--maroon);
+  }
+}
